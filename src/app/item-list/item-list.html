@@ -1,0 +1,17 @@
+<div class="container" style="padding: 20px;">
+  <h2>Список телефонів</h2>
+  
+  <div *ngFor="let phone of phones" style="border: 1px solid #ccc; margin-top: 15px; padding: 10px; border-radius: 5px;">
+    
+    <img [src]="phone.imageUrl" 
+         alt="{{ phone.brand }} {{ phone.model }}" 
+         style="width: 100%; max-width: 200px; height: auto; display: block; margin-bottom: 10px; border-radius: 5px;">
+    <h3>{{ phone.brand }} {{ phone.model }}</h3>
+    
+    <p><strong>Опис:</strong> {{ phone.description }}</p>
+    <p><strong>Ціна:</strong> {{ phone.price }}$</p>
+    
+    <p><strong>В наявності:</strong> {{ phone.isAvailable ? 'Так' : 'Ні' }}</p>
+  </div>
+
+</div>
