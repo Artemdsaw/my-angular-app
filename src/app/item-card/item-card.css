@@ -1,0 +1,42 @@
+
+.card-container {
+  border: 1px solid #ccc;
+  margin-top: 15px;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex; 
+  transition: opacity 0.3s ease; 
+}
+
+.card-image {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+  display: block;
+  margin-bottom: 10px;
+  border-radius: 5px;
+}
+
+.card-content {
+  padding-left: 10px;
+}
+
+
+.out-of-stock {
+  opacity: 0.5; 
+  border-color: #ffaaaa; 
+  background-color: #fafafa;
+}
+
+
+
+.hot-deal-badge {
+  color: red;
+  font-weight: bold;
+  font-size: 0.9em;
+  border: 1px solid red;
+  padding: 5px;
+  border-radius: 5px;
+  display: inline-block;
+  margin-top: 10px;
+}
