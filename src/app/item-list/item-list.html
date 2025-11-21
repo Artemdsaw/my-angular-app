@@ -1,0 +1,24 @@
+<div class="container" style="padding: 20px;">
+  <h2>Список телефонів (RxJS)</h2>
+  
+  <div class="search-bar" style="margin-bottom: 20px;">
+    <input 
+      type="text" 
+      placeholder="Пошук за брендом чи моделлю..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      style="width: 100%; padding: 10px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc;">
+  </div>
+
+  
+  <app-item-card 
+      *ngFor="let phone of displayPhones" 
+      [phone]="phone"
+      (select)="handleDetails($event)"> 
+  </app-item-card>
+
+  <div *ngIf="displayPhones.length === 0" style="text-align: center; margin-top: 30px;">
+    <h3>Нічого не знайдено за вашим запитом.</h3>
+  </div>
+
+</div>
