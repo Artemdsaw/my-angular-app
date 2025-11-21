@@ -1,13 +1,13 @@
 import { Injectable } from '@angular/core';
 import { Phone } from '../models/phone.model';
+import { BehaviorSubject, Observable, of } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PhoneService {
 
-
-   phones: Phone[] = [
+  private phones: Phone[] = [
     {
       id: 1,
       brand: 'Apple',
@@ -42,9 +42,37 @@ export class PhoneService {
       storage: 128
     }
   ];
+
+  
+   phonesSubject = new BehaviorSubject<Phone[]>(this.phones);
+
   constructor() { }
 
-  getPhones(): Phone[] {
-    return this.phones;
+ 
+  getPhones(): Observable<Phone[]> {
+    return of(this.phones); 
+  }
+
+  // 3. Метод для отримання потоку змін (для фільтрації)
+  // Цього методу не вистачало, тому була помилка в компоненті
+  getPhonesStream(): Observable<Phone[]> {
+      return this.phonesSubject.asObservable();
+  }
+
+  // 4. Метод пошуку
+  // Цього методу теж не вистачало
+  searchPhones(term: string): void {
+    const lowercaseTerm = term.toLowerCase();
+    const filtered = this.phones.filter(phone => 
+      phone.brand.toLowerCase().includes(lowercaseTerm) || 
+      phone.model.toLowerCase().includes(lowercaseTerm)
+    );
+    // Оновлюємо потік новими даними
+    this.phonesSubject.next(filtered);
+  }
+
+  handleBuy(phone: Phone): void {
+    console.log(`[PhoneService] Куплено: ${phone.brand} ${phone.model}`);
+    alert(`Ви купили: ${phone.brand} ${phone.model}`);
   }
 }

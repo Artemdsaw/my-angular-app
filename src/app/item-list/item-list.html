@@ -1,6 +1,5 @@
 <div class="container" style="padding: 20px;">
-  <h2>Список телефонів</h2>
-  
+  <h2>Список телефонів (RxJS)</h2>
   
   <div class="search-bar" style="margin-bottom: 20px;">
     <input 
@@ -13,13 +12,12 @@
 
   
   <app-item-card 
-      *ngFor="let phone of filteredPhones" 
+      *ngFor="let phone of displayPhones" 
       [phone]="phone"
       (select)="handleDetails($event)"> 
   </app-item-card>
 
-  
-  <div *ngIf="filteredPhones.length === 0 && allPhones.length > 0" style="text-align: center; margin-top: 30px;">
+  <div *ngIf="displayPhones.length === 0" style="text-align: center; margin-top: 30px;">
     <h3>Нічого не знайдено за вашим запитом.</h3>
   </div>
 
