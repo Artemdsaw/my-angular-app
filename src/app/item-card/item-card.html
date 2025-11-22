@@ -1,0 +1,26 @@
+<div class="card-container" 
+     
+     [ngClass]="{ 'out-of-stock': !phone.isAvailable }">
+  
+  <img [src]="phone.imageUrl" 
+       [alt]="phone.brand + ' ' + phone.model" 
+       class="card-image">
+
+  <div class="card-content">
+    <h3>{{ phone.brand }} {{ phone.model }}</h3>
+    
+    <p><strong>Опис:</strong> {{ phone.description }}</p>
+    <p><strong>Ціна:</strong> {{ phone.price }}$</p>
+    
+    <p><strong>В наявності:</strong> {{ phone.isAvailable ? 'Так' : 'Ні' }}</p>
+
+    
+    <div *ngIf="phone.price < 900 && phone.isAvailable" class="hot-deal-badge">
+       Гаряча пропозиція!
+    </div>
+    <a [routerLink]="['/items', phone.id]" class="details-button">
+      Детальніше
+    </a>
+  </div>
+
+</div>

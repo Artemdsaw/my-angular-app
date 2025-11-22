@@ -1,0 +1,53 @@
+.details-container {
+  padding: 20px;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 20px;
+  text-decoration: none;
+  color: #007bff;
+  font-weight: bold;
+}
+
+.details-content {
+  display: flex;
+  gap: 40px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.details-image {
+  width: 300px;
+  height: auto;
+  object-fit: contain;
+  border-radius: 10px;
+}
+
+.details-info h1 {
+  margin-top: 0;
+  color: #333;
+}
+
+.price {
+  font-size: 2em;
+  color: #27ae60;
+  font-weight: bold;
+  margin: 10px 0;
+}
+
+.specs {
+  background: #f8f9fa;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 20px 0;
+}
+
+.status.out-of-stock {
+  color: red;
+  font-weight: bold;
+}
