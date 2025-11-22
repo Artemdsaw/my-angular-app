@@ -18,11 +18,9 @@
     <div *ngIf="phone.price < 900 && phone.isAvailable" class="hot-deal-badge">
        Гаряча пропозиція!
     </div>
-    <button 
-        class="details-button"
-        (click)="onDetailsClick()">
+    <a [routerLink]="['/items', phone.id]" class="details-button">
       Детальніше
-    </button>
+    </a>
   </div>
 
 </div>

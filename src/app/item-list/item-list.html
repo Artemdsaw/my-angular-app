@@ -1,5 +1,5 @@
 <div class="container" style="padding: 20px;">
-  <h2>Список телефонів (RxJS)</h2>
+  <h2>Список телефонів (Routing)</h2>
   
   <div class="search-bar" style="margin-bottom: 20px;">
     <input 
@@ -10,11 +10,14 @@
       style="width: 100%; padding: 10px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc;">
   </div>
 
-  
+  <!-- 
+    ВИПРАВЛЕНО: 
+    Ми прибрали (select)="...", тому що картка тепер має власне посилання routerLink 
+    і не потребує допомоги батька для переходу.
+  -->
   <app-item-card 
       *ngFor="let phone of displayPhones" 
-      [phone]="phone"
-      (select)="handleDetails($event)"> 
+      [phone]="phone"> 
   </app-item-card>
 
   <div *ngIf="displayPhones.length === 0" style="text-align: center; margin-top: 30px;">

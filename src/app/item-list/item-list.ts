@@ -22,17 +22,12 @@ export class ItemList implements OnInit, OnDestroy {
   constructor(private phoneService: PhoneService) { }
 
   ngOnInit(): void {
-    
-    this.phoneService.getPhones().subscribe(data => {
-        console.log('Дані з of():', data);
-    });
-
     const subscription = this.phoneService.getPhonesStream().subscribe(data => {
-      console.log('RxJS потік:', data);
       this.displayPhones = data;
     });
-    
     this.sub.add(subscription);
+    
+    this.phoneService.searchPhones(''); 
   }
 
   ngOnDestroy(): void {
@@ -43,7 +38,4 @@ export class ItemList implements OnInit, OnDestroy {
     this.phoneService.searchPhones(this.searchTerm);
   }
 
-  handleDetails(phone: Phone): void {
-    console.log('ОБРАНО:', phone);
-  }
 }

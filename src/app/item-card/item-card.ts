@@ -1,25 +1,16 @@
-import { Component, Input, Output, EventEmitter } from '@angular/core';
+import { Component, Input } from '@angular/core';
 import { Phone } from '../shared/models/phone.model';
-import { CommonModule } from '@angular/common'; 
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-item-card',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, RouterModule],
   templateUrl: './item-card.html',
   styleUrl: './item-card.css'
 })
 export class ItemCard {
   
-  @Input() phone!: Phone; 
-
-
-  @Output() select = new EventEmitter<Phone>();
-
- 
-  onDetailsClick(): void {
-    console.log('Клік "Детальніше" в дочірньому компоненті!');
-    
-    this.select.emit(this.phone);
-  }
+  @Input() phone!: Phone;
 }
