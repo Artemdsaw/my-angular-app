@@ -4,7 +4,7 @@ import { CommonModule } from '@angular/common';
 import { ItemCard } from '../item-card/item-card';
 import { FormsModule } from '@angular/forms';
 import { PhoneService } from '../shared/services/phone.service';
-import { Subscription } from 'rxjs';
+import { Observable } from 'rxjs';
 
 @Component({
   selector: 'app-item-list',
@@ -13,26 +13,24 @@ import { Subscription } from 'rxjs';
   templateUrl: './item-list.html',
   styleUrl: './item-list.css'
 })
-export class ItemList implements OnInit, OnDestroy {
+export class ItemList implements OnInit {
 
-  displayPhones: Phone[] = [];
+  
+  phones$: Observable<Phone[]> | undefined;
+  
   public searchTerm: string = '';
-  private sub: Subscription = new Subscription();
 
   constructor(private phoneService: PhoneService) { }
 
   ngOnInit(): void {
-    const subscription = this.phoneService.getPhonesStream().subscribe(data => {
-      this.displayPhones = data;
-    });
-    this.sub.add(subscription);
     
+    this.phones$ = this.phoneService.getPhonesStream();
+    
+   
     this.phoneService.searchPhones(''); 
   }
 
-  ngOnDestroy(): void {
-    this.sub.unsubscribe();
-  }
+  
 
   onSearchChange(): void {
     this.phoneService.searchPhones(this.searchTerm);
