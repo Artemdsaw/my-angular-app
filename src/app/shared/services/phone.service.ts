@@ -55,6 +55,11 @@ export class PhoneService {
       return this.phonesSubject.asObservable();
   }
 
+  getPhoneById(id: number): Observable<Phone | undefined> {
+    const phone = this.phones.find(p => p.id === id);
+    return of(phone);
+  }
+
   searchPhones(term: string): void {
     const lowercaseTerm = term.toLowerCase();
     const filtered = this.phones.filter(phone => 
@@ -64,9 +69,13 @@ export class PhoneService {
    
     this.phonesSubject.next(filtered);
   }
-  getPhoneById(id: number): Observable<Phone | undefined> {
-    const phone = this.phones.find(p => p.id === id);
-    return of(phone);
+  addPhone(phone: Phone): void {
+    
+    const maxId = this.phones.length > 0 ? Math.max(...this.phones.map(p => p.id)) : 0;
+    phone.id = maxId + 1;
+    
+    this.phones.push(phone);
+    
+    this.phonesSubject.next(this.phones);
   }
-
 }

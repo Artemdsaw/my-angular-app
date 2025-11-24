@@ -3,7 +3,6 @@
   max-width: 800px;
   margin: 0 auto;
 }
-
 .back-link {
   display: inline-block;
   margin-bottom: 20px;
@@ -27,26 +26,22 @@
   object-fit: contain;
   border-radius: 10px;
 }
-
 .details-info h1 {
   margin-top: 0;
   color: #333;
 }
-
 .price {
   font-size: 2em;
   color: #27ae60;
   font-weight: bold;
   margin: 10px 0;
 }
-
 .specs {
   background: #f8f9fa;
   padding: 15px;
   border-radius: 5px;
   margin: 20px 0;
 }
-
 .status.out-of-stock {
   color: red;
   font-weight: bold;

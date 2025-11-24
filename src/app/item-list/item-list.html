@@ -1,6 +1,8 @@
 <div class="container" style="padding: 20px;">
   <h2>Список телефонів (Pipes & Directives)</h2>
-  
+
+  <a routerLink="/items/add" class="add-button">+ Додати телефон</a>
+
   <div class="search-bar" style="margin-bottom: 20px;">
     <input 
       type="text" 
@@ -17,8 +19,8 @@
         [phone]="phone"> 
     </app-item-card>
 
-    <div *ngIf="phones.length === 0" style="text-align: center; margin-top: 30px;">
-      <h3>Нічого не знайдено за вашим запитом.</h3>
+    <div *ngIf="phones.length === 0" style="text-align: center; margin-top: 30px;">Нічого не знайдено.
+      
     </div>
 
   </ng-container>
