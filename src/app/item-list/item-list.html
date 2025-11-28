@@ -1,0 +1,28 @@
+<div class="container" style="padding: 20px;">
+  <h2>Список телефонів (Pipes & Directives)</h2>
+
+  <a routerLink="/items/add" class="add-button">+ Додати телефон</a>
+
+  <div class="search-bar" style="margin-bottom: 20px;">
+    <input 
+      type="text" 
+      placeholder="Пошук за брендом чи моделлю..."
+      [(ngModel)]="searchTerm"
+      (ngModelChange)="onSearchChange()"
+      style="width: 100%; padding: 10px; font-size: 1em; border-radius: 5px; border: 1px solid #ccc;">
+  </div>
+
+  <ng-container *ngIf="phones$ | async as phones">
+    
+    <app-item-card 
+        *ngFor="let phone of phones" 
+        [phone]="phone"> 
+    </app-item-card>
+
+    <div *ngIf="phones.length === 0" style="text-align: center; margin-top: 30px;">Нічого не знайдено.
+      
+    </div>
+
+  </ng-container>
+
+</div>
