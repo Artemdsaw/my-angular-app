@@ -1,0 +1,32 @@
+<div class="details-container" *ngIf="phone; else notFound">
+  
+
+  <a routerLink="/items" class="back-link">← Назад до списку</a>
+
+  <div class="details-content">
+    <img [src]="phone.imageUrl" [alt]="phone.model" class="details-image">
+    
+    <div class="details-info">
+      <h1>{{ phone.brand }} {{ phone.model }}</h1>
+      <p class="price">{{ phone.price }}$</p>
+      
+      <p class="description">{{ phone.description }}</p>
+      
+      <div class="specs">
+        <p><strong>RAM:</strong> {{ phone.ram }} GB</p>
+        <p><strong>Пам'ять:</strong> {{ phone.storage }} GB</p>
+      </div>
+
+      <p class="status" [class.out-of-stock]="!phone.isAvailable">
+        {{ phone.isAvailable ? 'В наявності' : 'Немає в наявності' }}
+      </p>
+    </div>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="not-found">
+    <h2>Телефон не знайдено :(</h2>
+    <a routerLink="/items">Повернутися на головну</a>
+  </div>
+</ng-template>
