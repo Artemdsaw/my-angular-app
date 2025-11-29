@@ -10,16 +10,14 @@ import { catchError, tap } from 'rxjs/operators';
 export class PhoneService {
 
   private apiUrl = 'phones';
-
   private phonesSubject = new BehaviorSubject<Phone[]>([]);
 
   constructor(private http: HttpClient) { }
 
-
   getPhones(): Observable<Phone[]> {
     return this.http.get<Phone[]>(this.apiUrl).pipe(
-      tap(phones => this.phonesSubject.next(phones)), 
-      catchError(this.handleError<Phone[]>('getPhones', [])) 
+      tap(phones => this.phonesSubject.next(phones)),
+      catchError(this.handleError<Phone[]>('getPhones', []))
     );
   }
 
@@ -34,11 +32,10 @@ export class PhoneService {
     );
   }
 
-
   addPhone(phone: Phone): void {
     if (phone.id === 0) {
       const { id, ...phoneWithoutId } = phone;
-      phone = phoneWithoutId as Phone;
+      phone = phoneWithoutId as unknown as Phone;
     }
 
     this.http.post<Phone>(this.apiUrl, phone).pipe(
@@ -53,12 +50,10 @@ export class PhoneService {
 
   searchPhones(term: string): void {
     const trimmedTerm = term.trim();
-    
     if (!trimmedTerm) {
       this.getPhones().subscribe();
       return;
     }
-
 
     this.http.get<Phone[]>(`${this.apiUrl}?q=${trimmedTerm}`).pipe(
       tap(filteredPhones => this.phonesSubject.next(filteredPhones)),
@@ -68,7 +63,7 @@ export class PhoneService {
 
   private handleError<T>(operation = 'operation', result?: T) {
     return (error: any): Observable<T> => {
-      console.error(`${operation} failed: ${error.message}`); 
+      console.error(`${operation} failed: ${error.message}`);
       return of(result as T);
     };
   }
