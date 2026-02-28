@@ -1,0 +1,70 @@
+<div class="form-container">
+  <h2>Додати новий телефон</h2>
+
+  <form [formGroup]="phoneForm" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="brand">Бренд</label>
+      <input id="brand" type="text" formControlName="brand" placeholder="Apple, Samsung...">
+      
+      <div class="error" *ngIf="phoneForm.get('brand')?.invalid && phoneForm.get('brand')?.touched">
+        <small *ngIf="phoneForm.get('brand')?.errors?.['required']">Бренд обов'язковий.</small>
+        <small *ngIf="phoneForm.get('brand')?.errors?.['minlength']">Мінімум 2 символи.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="model">Модель</label>
+      <input id="model" type="text" formControlName="model" placeholder="iPhone 15...">
+      <div class="error" *ngIf="phoneForm.get('model')?.invalid && phoneForm.get('model')?.touched">
+        <small>Модель обов'язкова.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="description">Опис</label>
+      <textarea id="description" formControlName="description" rows="3"></textarea>
+      <div class="error" *ngIf="phoneForm.get('description')?.invalid && phoneForm.get('description')?.touched">
+        <small>Опис обов'язковий (мін. 10 символів).</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="price">Ціна ($)</label>
+      <input id="price" type="number" formControlName="price">
+      <div class="error" *ngIf="phoneForm.get('price')?.invalid && phoneForm.get('price')?.touched">
+        <small>Ціна має бути більше 0.</small>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="imageUrl">Посилання на фото (або шлях)</label>
+      <input id="imageUrl" type="text" formControlName="imageUrl">
+      <div class="error" *ngIf="phoneForm.get('imageUrl')?.invalid && phoneForm.get('imageUrl')?.touched">
+        <small>Фото обов'язкове.</small>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="ram">RAM (GB)</label>
+        <input id="ram" type="number" formControlName="ram">
+      </div>
+      <div class="form-group">
+        <label for="storage">Пам'ять (GB)</label>
+        <input id="storage" type="number" formControlName="storage">
+      </div>
+    </div>
+
+    <div class="form-group checkbox-group">
+      <input id="isAvailable" type="checkbox" formControlName="isAvailable">
+      <label for="isAvailable">Є в наявності</label>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="phoneForm.invalid" class="submit-btn">Створити</button>
+      <a routerLink="/items" class="cancel-btn">Скасувати</a>
+    </div>
+
+  </form>
+</div>
